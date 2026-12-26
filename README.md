@@ -1,27 +1,32 @@
-# devops-task-1
-# DevOps Internship - Task 1: Automate Code Deployment Using CI/CD Pipeline
+# DevOps Task 1: GitHub Actions CI/CD Pipeline with Docker
 
-##  Objective
-This repository contains the solution for Task 1 of the Elevate Labs DevOps Internship. The objective is to set up a Continuous Integration and Continuous Deployment (CI/CD) pipeline to automate the build and deployment process of a web application using GitHub Actions and Docker.
+CI/CD exercise from the Elevate Labs DevOps internship: a GitHub Actions workflow that builds a
+Node.js application image and pushes it to Docker Hub on every push to `main`.
 
-##  Tools & Technologies Used
-* **Version Control:** Git & GitHub
-* **CI/CD:** GitHub Actions
-* **Containerization:** Docker
-* **Application:** Node.js
-* **Image Registry:** DockerHub
+## Pipeline diagram
 
-##  Repository Structure
-* `app.js` & `package.json`: A simple Node.js web application used for testing the deployment.
-* `Dockerfile`: Contains the instructions to containerize the Node.js application.
-* `.github/workflows/main.yml`: The core GitHub Actions workflow file that defines the CI/CD automation.
+![GitHub Actions pipeline](docs/diagrams/devops_task1_pipeline.png)
 
-## CI/CD Pipeline Workflow
-The pipeline is designed to trigger automatically on every `push` to the `main` branch. It executes the following automated steps:
-1. **Checkout Code:** Retrieves the latest source code from the GitHub repository.
-2. **Setup Node.js Environment:** Prepares the runner with the required Node.js version.
-3. **Login to DockerHub:** Authenticates securely with DockerHub using encrypted GitHub Secrets (`DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`).
-4. **Build and Push:** Builds the Docker image based on the `Dockerfile` and successfully pushes the final image to the DockerHub repository.
+## Repository contents
 
-##  Conclusion
-By completing this task, a complete CI/CD automation process has been established, ensuring that code changes are continuously built and stored as ready-to-deploy Docker images without any manual intervention.
+| Path | Purpose |
+|---|---|
+| `app.js`, `package.json` | Small Node.js web application |
+| `Dockerfile` | Container definition for the Node.js application |
+| `.github/workflows/main.yml` | GitHub Actions workflow (build and push) |
+
+## Workflow
+
+Trigger: `push` to `main`.
+
+1. Checkout the repository.
+2. Setup the Node.js runtime.
+3. Login to Docker Hub using repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
+4. Build the Docker image from `Dockerfile`.
+5. Push the image to Docker Hub.
+
+## Notes
+
+- The workflow expects `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` to be configured as GitHub
+  Actions secrets.
+- No credentials are stored in the repository.

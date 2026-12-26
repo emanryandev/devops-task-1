@@ -5,7 +5,7 @@ Node.js application image and pushes it to Docker Hub on every push to `main`.
 
 ## Pipeline diagram
 
-![GitHub Actions pipeline](docs/diagrams/devops_task1_pipeline.png)
+<p align="center"><img src="docs/diagrams/devops_task1_pipeline.png" alt="GitHub Actions pipeline" width="278"></p>
 
 ## Repository contents
 
